@@ -1,3 +1,5 @@
+Built and operated by a solo builder with Grok Bot as the AI director, Codex as the implementer, and Claude as the reviewer.
+
 # ssal-tools site
 
 Static site for game-economy calculators and per-game info pages, deployed on Cloudflare Pages.

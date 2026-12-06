@@ -1,0 +1,202 @@
+{
+ "_doc": "판타지포유 사냥터 실측 평균(공개용). 값이 없으면 null = 측정 중. n = 실측 횟수(null = 원본에 횟수 미기재), date = 측정·기록일. gold_h 는 수통 비용을 빼기 전 골드/h, 순골드/h = gold_h − (분당 수분 × 60 ÷ 수통 수분) × 수통 값. 손으로 쓴 숫자 없음(market/f4u_export.py 생성).",
+ "exported_at": "2026-11-18 00:50",
+ "flask": {
+  "gold": 50,
+  "water": 6,
+  "date": "2026-11-17"
+ },
+ "fields": [
+  {
+   "name": "브라이트 해변 남쪽",
+   "region": "브라이트",
+   "mob": "해변의 예티·해변의 트롤",
+   "gold_h": {
+    "v": 17400,
+    "n": null,
+    "date": "2026-11-17"
+   },
+   "exp_pct_h": {
+    "v": 1.1,
+    "n": null,
+    "date": "2026-11-17"
+   },
+   "water_per_min": {
+    "v": 9,
+    "n": null,
+    "date": "2026-11-17"
+   },
+   "mob_level": {
+    "v": [
+     16,
+     16
+    ],
+    "n": null,
+    "date": "2026-11-17"
+   }
+  },
+  {
+   "name": "브라이트 해변 북쪽",
+   "region": "브라이트",
+   "mob": "해변의 켈피",
+   "gold_h": null,
+   "exp_pct_h": null,
+   "water_per_min": null,
+   "mob_level": {
+    "v": [
+     19,
+     19
+    ],
+    "n": null,
+    "date": "2026-11-17"
+   }
+  },
+  {
+   "name": "드리알 폭포",
+   "region": "브라이트",
+   "mob": "해변의 그래이 리저드 등 해변 몹",
+   "gold_h": null,
+   "exp_pct_h": null,
+   "water_per_min": null,
+   "mob_level": {
+    "v": [
+     15,
+     15
+    ],
+    "n": null,
+    "date": "2026-11-17"
+   }
+  },
+  {
+   "name": "노아 깊은 숲",
+   "region": "노아",
+   "mob": null,
+   "gold_h": null,
+   "exp_pct_h": null,
+   "water_per_min": null,
+   "mob_level": null
+  },
+  {
+   "name": "노아 산맥",
+   "region": "노아",
+   "mob": null,
+   "gold_h": null,
+   "exp_pct_h": null,
+   "water_per_min": null,
+   "mob_level": null
+  },
+  {
+   "name": "카탈 던전",
+   "region": "베르제니아",
+   "mob": "어둠의 뮤타플라이",
+   "gold_h": null,
+   "exp_pct_h": null,
+   "water_per_min": null,
+   "mob_level": {
+    "v": [
+     25,
+     25
+    ],
+    "n": null,
+    "date": "2026-11-17"
+   }
+  },
+  {
+   "name": "카랄 던전",
+   "region": "노아",
+   "mob": "어둠의 좀비·스켈레톤 워리어",
+   "gold_h": null,
+   "exp_pct_h": null,
+   "water_per_min": null,
+   "mob_level": {
+    "v": [
+     25,
+     28
+    ],
+    "n": null,
+    "date": "2026-11-17"
+   }
+  },
+  {
+   "name": "카랄 산맥",
+   "region": "브라이트",
+   "mob": null,
+   "gold_h": null,
+   "exp_pct_h": null,
+   "water_per_min": null,
+   "mob_level": null
+  },
+  {
+   "name": "크로틴 초원",
+   "region": "크로틴",
+   "mob": null,
+   "gold_h": null,
+   "exp_pct_h": null,
+   "water_per_min": null,
+   "mob_level": null
+  },
+  {
+   "name": "크로틴 늪지대",
+   "region": "크로틴",
+   "mob": null,
+   "gold_h": null,
+   "exp_pct_h": null,
+   "water_per_min": null,
+   "mob_level": null
+  },
+  {
+   "name": "크로틴 산맥",
+   "region": "크로틴",
+   "mob": null,
+   "gold_h": null,
+   "exp_pct_h": null,
+   "water_per_min": null,
+   "mob_level": null
+  },
+  {
+   "name": "크로틴 오크 오두막",
+   "region": "크로틴",
+   "mob": null,
+   "gold_h": null,
+   "exp_pct_h": null,
+   "water_per_min": null,
+   "mob_level": null
+  },
+  {
+   "name": "크로틴 폐허",
+   "region": "크로틴",
+   "mob": null,
+   "gold_h": null,
+   "exp_pct_h": null,
+   "water_per_min": null,
+   "mob_level": null
+  },
+  {
+   "name": "노아 늪지대",
+   "region": "노아",
+   "mob": null,
+   "gold_h": null,
+   "exp_pct_h": null,
+   "water_per_min": null,
+   "mob_level": null
+  },
+  {
+   "name": "노아 오크 오두막",
+   "region": "노아",
+   "mob": null,
+   "gold_h": null,
+   "exp_pct_h": null,
+   "water_per_min": null,
+   "mob_level": null
+  },
+  {
+   "name": "노아 폐허",
+   "region": "노아",
+   "mob": null,
+   "gold_h": null,
+   "exp_pct_h": null,
+   "water_per_min": null,
+   "mob_level": null
+  }
+ ]
+}

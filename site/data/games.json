@@ -1,0 +1,471 @@
+{
+ "_doc": "게임 목록(한 곳에서 관리). 새 게임 = 여기 한 줄. market_name 은 market/daily_prices.csv 의 game 값, unit 은 그 CSV 단위와 같아야 한다(다르면 빌드 실패: 단위가 바뀌면 새 게임). 시세가 1건 이상인 게임만 /game/<slug>/ 생성. 필드: slug, name, market_name, full_name, aliases(검색 별칭), currency(재화), unit, calc(계산기 링크), updates_names(data/updates.json game 이름), og(없으면 공통), color. platform: cross(PC+모바일)·mobile 만 홈 목록·게임 페이지·쌀먹지수(시장 전체 포함)에 노출/계산하고, pc(PC 전용)는 목록에서 빼고 지수 계산에서도 제외한다(시세 데이터는 CSV 에 그대로 둔다). 판단이 불확실하면 PR 본문에 표시한다(대표 결정 2026-11-30).",
+ "games": [
+  {
+   "slug": "eclipse",
+   "name": "이클립스",
+   "market_name": "이클립스",
+   "full_name": "이클립스: 더 어웨이크닝",
+   "aliases": [
+    "이클",
+    "eclipse",
+    "더 어웨이크닝"
+   ],
+   "currency": "다야",
+   "unit": "원/1천 다야",
+   "calc": [
+    {
+     "href": "/calc/enhance/",
+     "label": "강화 효율 계산기"
+    }
+   ],
+   "updates_names": [
+    "이클립스: 더 어웨이크닝",
+    "이클립스"
+   ],
+   "og": null,
+   "color": "#047857",
+   "platform": "cross"
+  },
+  {
+   "slug": "zeus",
+   "name": "제우스",
+   "market_name": "제우스",
+   "full_name": "제우스: 오만의 신",
+   "aliases": [
+    "오만의 신",
+    "zeus"
+   ],
+   "currency": "다야",
+   "unit": "원/1천 다야",
+   "calc": [],
+   "updates_names": [
+    "제우스: 오만의 신",
+    "제우스"
+   ],
+   "og": null,
+   "color": "#1d4ed8",
+   "platform": "cross"
+  },
+  {
+   "slug": "sol-enchant",
+   "name": "솔인챈트",
+   "market_name": "솔인챈트",
+   "full_name": "SOL: enchant (솔: 인챈트)",
+   "aliases": [
+    "솔인챈",
+    "솔 인챈트",
+    "sol enchant"
+   ],
+   "currency": "나인",
+   "unit": "원/1천 나인",
+   "calc": [],
+   "updates_names": [
+    "솔: 인챈트",
+    "솔인챈트"
+   ],
+   "og": null,
+   "color": "#b45309",
+   "platform": "cross"
+  },
+  {
+   "slug": "fantasy4u",
+   "name": "판타지포유",
+   "market_name": "판타지포유",
+   "full_name": "판타지포유 (F4U)",
+   "aliases": [
+    "F4U",
+    "판포",
+    "fantasy4u"
+   ],
+   "currency": "다이아",
+   "unit": "원/1천 다이아",
+   "calc": [
+    {
+     "href": "/calc/f4u-hunt/",
+     "label": "사냥터 효율 계산기"
+    }
+   ],
+   "updates_names": [
+    "판타지포유 (F4U)",
+    "판타지포유"
+   ],
+   "og": null,
+   "color": "#be123c",
+   "platform": "cross"
+  },
+  {
+   "slug": "aion2",
+   "name": "아이온2",
+   "market_name": "아이온2",
+   "full_name": "아이온2",
+   "aliases": [
+    "아이온",
+    "aion2",
+    "aion"
+   ],
+   "currency": "키나",
+   "unit": "원/100만 키나",
+   "calc": [],
+   "updates_names": [
+    "아이온2",
+    "아이온2"
+   ],
+   "og": null,
+   "color": "#7c3aed",
+   "platform": "cross"
+  },
+  {
+   "slug": "maplestory",
+   "name": "메이플스토리",
+   "market_name": "메이플스토리",
+   "full_name": "메이플스토리 (본섭)",
+   "aliases": [
+    "메이플",
+    "메이플 본섭",
+    "maplestory"
+   ],
+   "currency": "메소",
+   "unit": "원/1억 메소",
+   "calc": [],
+   "updates_names": [
+    "메이플스토리 (본섭)",
+    "메이플스토리"
+   ],
+   "og": null,
+   "color": "#ea580c",
+   "platform": "pc"
+  },
+  {
+   "slug": "lineage-classic",
+   "name": "리니지클래식",
+   "market_name": "리니지클래식",
+   "full_name": "리니지 클래식",
+   "aliases": [
+    "리클",
+    "리니지 클래식",
+    "lineage classic"
+   ],
+   "currency": "아데나",
+   "unit": "원/1만 아데나",
+   "calc": [],
+   "updates_names": [
+    "리니지 클래식",
+    "리니지클래식"
+   ],
+   "og": null,
+   "color": "#a16207",
+   "platform": "pc"
+  },
+  {
+   "slug": "lineage-m",
+   "name": "리니지M",
+   "market_name": "리니지M",
+   "full_name": "리니지M",
+   "aliases": [
+    "리니지엠",
+    "리엠",
+    "lineage m"
+   ],
+   "currency": "다이아",
+   "unit": "원/100 다이아",
+   "calc": [],
+   "updates_names": [
+    "리니지M",
+    "리니지M"
+   ],
+   "og": null,
+   "color": "#57534e",
+   "platform": "mobile"
+  },
+  {
+   "slug": "lostark",
+   "name": "로스트아크",
+   "market_name": "로스트아크",
+   "full_name": "로스트아크",
+   "aliases": [
+    "로아",
+    "lost ark",
+    "lostark"
+   ],
+   "currency": "골드",
+   "unit": "원/10만 골드",
+   "calc": [],
+   "updates_names": [
+    "로스트아크",
+    "로스트아크"
+   ],
+   "og": null,
+   "color": "#0f766e",
+   "platform": "pc"
+  },
+  {
+   "slug": "dnf",
+   "name": "던전앤파이터",
+   "market_name": "던전앤파이터",
+   "full_name": "던전앤파이터",
+   "aliases": [
+    "던파",
+    "dnf",
+    "던전 앤 파이터"
+   ],
+   "currency": "골드",
+   "unit": "원/100만 골드",
+   "calc": [],
+   "updates_names": [
+    "던전앤파이터",
+    "던전앤파이터"
+   ],
+   "og": null,
+   "color": "#b91c1c",
+   "platform": "pc"
+  },
+  {
+   "slug": "odin",
+   "name": "오딘",
+   "market_name": "오딘",
+   "full_name": "오딘: 발할라 라이징",
+   "aliases": [
+    "오딘 발할라 라이징",
+    "odin"
+   ],
+   "currency": "다이아",
+   "unit": "원/1천 다이아",
+   "calc": [],
+   "updates_names": [
+    "오딘: 발할라 라이징",
+    "오딘"
+   ],
+   "og": null,
+   "color": "#1e40af",
+   "platform": "cross"
+  },
+  {
+   "slug": "geosang",
+   "name": "거상",
+   "market_name": "거상",
+   "full_name": "거상",
+   "aliases": [
+    "geosang"
+   ],
+   "currency": "냥",
+   "unit": "원/1억 냥",
+   "calc": [],
+   "updates_names": [
+    "거상",
+    "거상"
+   ],
+   "og": null,
+   "color": "#78350f",
+   "platform": "pc"
+  },
+  {
+   "slug": "mabinogi",
+   "name": "마비노기",
+   "market_name": "마비노기",
+   "full_name": "마비노기",
+   "aliases": [
+    "마비",
+    "mabinogi"
+   ],
+   "currency": "수표",
+   "unit": "원/100만 수표",
+   "calc": [],
+   "updates_names": [
+    "마비노기",
+    "마비노기"
+   ],
+   "og": null,
+   "color": "#0369a1",
+   "platform": "pc"
+  },
+  {
+   "slug": "maple-planet",
+   "name": "메이플플래닛",
+   "market_name": "메이플플래닛",
+   "full_name": "메이플플래닛 (메이플스토리 월드)",
+   "aliases": [
+    "플래닛",
+    "메월 플래닛",
+    "maple planet"
+   ],
+   "currency": "메소",
+   "unit": "원/100만 메소",
+   "calc": [],
+   "updates_names": [
+    "메이플플래닛 (메이플스토리 월드)",
+    "메이플플래닛"
+   ],
+   "og": null,
+   "color": "#c2410c",
+   "platform": "cross"
+  },
+  {
+   "slug": "maple-earth",
+   "name": "메이플어스",
+   "market_name": "메이플어스",
+   "full_name": "메이플어스 (메이플스토리 월드)",
+   "aliases": [
+    "어스",
+    "메월 어스",
+    "maple earth"
+   ],
+   "currency": "메소",
+   "unit": "원/1억 메소",
+   "calc": [],
+   "updates_names": [
+    "메이플어스 (메이플스토리 월드)",
+    "메이플어스"
+   ],
+   "og": null,
+   "color": "#15803d",
+   "platform": "cross"
+  },
+  {
+   "slug": "artale",
+   "name": "아르테일",
+   "market_name": "아르테일",
+   "full_name": "아르테일 (메이플스토리 월드)",
+   "aliases": [
+    "메월 아르테일",
+    "artale"
+   ],
+   "currency": "메소",
+   "unit": "원/1억 메소",
+   "calc": [],
+   "updates_names": [
+    "아르테일 (메이플스토리 월드)",
+    "아르테일"
+   ],
+   "og": null,
+   "color": "#6d28d9",
+   "platform": "cross"
+  },
+  {
+   "slug": "rf-online-next",
+   "name": "RF온라인 넥스트",
+   "market_name": "RF온라인 넥스트",
+   "full_name": "RF 온라인 넥스트",
+   "aliases": [
+    "RF온라인넥스트",
+    "rf",
+    "rf온라인",
+    "rf online next"
+   ],
+   "currency": "게임머니",
+   "unit": "원/1만 게임머니",
+   "calc": [],
+   "updates_names": [
+    "RF 온라인 넥스트",
+    "RF온라인 넥스트"
+   ],
+   "og": null,
+   "color": "#0e7490",
+   "platform": "cross"
+  },
+  {
+   "slug": "night-crows",
+   "name": "나이트크로우",
+   "market_name": "나이트크로우",
+   "full_name": "나이트 크로우",
+   "aliases": [
+    "나이트크로우",
+    "나크",
+    "night crows"
+   ],
+   "currency": "다이아",
+   "unit": "원/1천 다이아",
+   "calc": [],
+   "updates_names": [
+    "나이트 크로우",
+    "나이트크로우"
+   ],
+   "og": null,
+   "color": "#374151",
+   "platform": "cross"
+  },
+  {
+   "slug": "dokkaebi",
+   "name": "도깨비의세계",
+   "market_name": "도깨비의세계",
+   "full_name": "도깨비의 세계",
+   "aliases": [
+    "도깨비의세계",
+    "도깨비",
+    "도세"
+   ],
+   "currency": "금전",
+   "unit": "원/1만 금전",
+   "calc": [],
+   "updates_names": [
+    "도깨비의 세계",
+    "도깨비의세계"
+   ],
+   "og": null,
+   "color": "#b45309",
+   "platform": "cross"
+  },
+  {
+   "slug": "lord-nine",
+   "name": "로드나인",
+   "market_name": "로드나인",
+   "full_name": "로드나인",
+   "aliases": [
+    "로드나인",
+    "로나",
+    "lord nine"
+   ],
+   "currency": "다이아",
+   "unit": "원/1천 다이아",
+   "calc": [],
+   "updates_names": [
+    "로드나인",
+    "로드나인"
+   ],
+   "og": null,
+   "color": "#4338ca",
+   "platform": "cross"
+  },
+  {
+   "slug": "vampir",
+   "name": "뱀피르",
+   "market_name": "뱀피르",
+   "full_name": "뱀피르",
+   "aliases": [
+    "뱀피르",
+    "vampir"
+   ],
+   "currency": "게임머니",
+   "unit": "원/1만 게임머니",
+   "calc": [],
+   "updates_names": [
+    "뱀피르",
+    "뱀피르"
+   ],
+   "og": null,
+   "color": "#9f1239",
+   "platform": "cross"
+  },
+  {
+   "slug": "temppal",
+   "name": "템빨",
+   "market_name": "템빨",
+   "full_name": "템빨: 오버기어드",
+   "aliases": [
+    "템빨",
+    "템빨오버기어드",
+    "temppal overgeared"
+   ],
+   "currency": "게임머니",
+   "unit": "원/1천 게임머니",
+   "calc": [],
+   "updates_names": [
+    "템빨: 오버기어드",
+    "템빨"
+   ],
+   "og": null,
+   "color": "#a21caf",
+   "platform": "cross"
+  }
+ ]
+}

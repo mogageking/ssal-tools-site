@@ -1,0 +1,8 @@
+/account/* / 301
+/account / 301
+/game/rank/ /game/ssalmeok/ 301
+/game/rank /game/ssalmeok/ 301
+/zeus/ /game/zeus/ 301
+/zeus/collections/ /game/zeus/ 301
+/eclipse/collections/ /game/eclipse/ 301
+/eclipse/ /game/eclipse/ 301

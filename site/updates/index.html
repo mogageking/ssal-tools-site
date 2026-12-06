@@ -1,0 +1,413 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>게임별 업데이트 (검수 중) | 쌀 툴즈</title>
+<meta name="description" content="각 게임 공식 공지에서 모은 업데이트를 최신순 게시판으로 보여줘요. 모든 항목은 검수 중이라 원문 링크로 확인이 필요해요.">
+<meta name="theme-color" content="#111827">
+<style>
+/* tokens */
+:root{color-scheme:light;
+--bg:#f5f6f8;--surface:#fff;--surface-2:#f1f3f6;--text:#111827;--muted:#5b6472;--line:#e5e7eb;--line-strong:#d1d5db;
+--brand:#f59e0b;--brand-ink:#111827;--head:#111827;--head-2:#1f2937;--link:#1d4ed8;--pos:#047857;--neg:#dc2626;
+--warn-bg:#fef3c7;--warn-ink:#92400e;--focus:0 0 0 3px #f59e0b66;
+--r-sm:8px;--r:12px;--shadow:0 1px 2px #0000000d,0 1px 3px #0000000f;
+--s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.5rem;--s6:2rem;
+--tap:44px;--maxw:1200px;--gutter:1rem;--head-h:56px;
+--fs-sm:.8125rem;--fs-tbl:.875rem;--fs:1rem;--fs-h2:1.125rem;--fs-h1:1.5rem}
+@media(min-width:1024px){:root{--gutter:1.5rem;--fs-tbl:.9375rem;--fs-h2:1.25rem;--fs-h1:1.875rem;--fs-sm:.875rem}}
+
+/* base */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",system-ui,sans-serif;font-size:var(--fs);background:var(--bg);color:var(--text);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--link)}
+:focus-visible{outline:none;box-shadow:var(--focus);border-radius:var(--r-sm)}
+.wrap,main,footer{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gutter)}
+.skip{position:absolute;left:-999px;top:0;z-index:20;background:var(--brand);color:var(--brand-ink);padding:var(--s2) var(--s4)}
+.skip:focus{left:var(--s2);top:var(--s2)}
+
+/* header / nav */
+header{position:sticky;top:0;z-index:10;background:var(--head);color:#fff}
+header .wrap{display:flex;align-items:center;gap:var(--s3);min-height:var(--head-h)}
+header a{color:#fff;text-decoration:none}
+.logo{font-weight:700;font-size:1.0625rem;white-space:nowrap;display:flex;align-items:center;min-height:var(--tap)}
+nav{display:flex;gap:var(--s1);overflow-x:auto;white-space:nowrap;flex:1;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+nav::-webkit-scrollbar{display:none}
+nav a{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 var(--s3);border-radius:999px;font-size:.9375rem;color:#d1d5db}
+nav a:hover{background:var(--head-2);color:#fff}
+nav a[aria-current]{background:var(--brand);color:var(--brand-ink);font-weight:600}
+@media(min-width:1024px){nav{justify-content:flex-end;-webkit-mask-image:none;mask-image:none}nav a{padding:0 var(--s4)}}
+
+/* main */
+main{padding-block:var(--s5) var(--s6)}
+h1{font-size:var(--fs-h1);line-height:1.3;margin:0 0 var(--s2);letter-spacing:-.01em}
+h2{font-size:var(--fs-h2);line-height:1.4;margin:0 0 var(--s1);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+.lead{color:var(--muted);margin:0 0 var(--s5);font-size:1.0625rem}
+section{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:var(--s4);margin-top:var(--s4);min-width:0}
+section .tw{box-shadow:none;border:1px solid var(--line)}
+.grid-2{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1fr);margin-top:var(--s4)}
+.grid-2>section{margin-top:0}
+@media(min-width:1024px){.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:var(--s5)}}
+
+/* cards */
+.cards{display:grid;gap:var(--s3);grid-template-columns:minmax(0,1fr)}
+@media(min-width:600px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}}
+.card{display:block;background:var(--surface);border-radius:var(--r);padding:var(--s4) var(--s4) var(--s5);color:inherit;text-decoration:none;box-shadow:var(--shadow);border:1px solid transparent;border-top:4px solid var(--brand);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--line-strong);border-top-color:var(--brand);transform:translateY(-2px)}
+.card h2{margin:0 0 var(--s1)}
+.card h2::after{content:"→";margin-left:auto;color:var(--muted);font-weight:400}
+.card p{margin:0;color:var(--muted);font-size:.9375rem}
+
+/* tables: wrapper scrolls both ways, header sticks inside */
+.tw{overflow:auto;max-height:65vh;max-height:65dvh;background:var(--surface);border-radius:var(--r-sm);box-shadow:var(--shadow);-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+@media(min-width:1024px){.tw{max-height:min(70vh,640px)}}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:var(--fs-tbl)}
+th,td{padding:.625rem .75rem;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{position:sticky;top:0;z-index:1;background:var(--surface-2);font-weight:600;color:#374151;cursor:pointer;user-select:none;height:var(--tap)}
+th:hover{background:#e7eaef}
+th[data-d]::after{content:" ▲";font-size:.7em;color:var(--muted)}
+th[data-d="-1"]::after{content:" ▼"}
+tbody tr:nth-child(even){background:#fafbfc}
+tbody tr:hover{background:#fffbeb}
+tbody tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+td a{display:inline-flex;align-items:center;min-height:32px}
+
+/* meta text */
+.src,.note{font-size:var(--fs-sm);color:var(--muted);margin:0 0 var(--s3)}
+.note{margin-top:var(--s3)}
+.badge{background:var(--warn-bg);color:var(--warn-ink);font-size:.75rem;padding:.125rem .5rem;border-radius:6px;font-weight:500}
+
+/* form controls */
+.q,select,.calc input{width:100%;min-height:var(--tap);padding:.5rem .75rem;border:1px solid var(--line-strong);border-radius:var(--r-sm);font:inherit;font-size:1rem;background:var(--surface);color:var(--text)}
+.q{margin:0 0 var(--s3)}
+.q:focus,select:focus,.calc input:focus{outline:none;border-color:var(--brand);box-shadow:var(--focus)}
+.filters{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s3)}
+.filters .q{flex:1 1 240px;margin:0}
+.filters select{flex:0 0 auto;width:auto;min-width:140px}
+
+/* calculator */
+.calc-layout{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){.calc-layout{grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:start}.calc-layout .result{position:sticky;top:calc(var(--head-h) + var(--s4))}}
+.calc{display:grid;gap:var(--s3);grid-template-columns:minmax(0,1fr);background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:var(--s4)}
+@media(min-width:600px){.calc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.calc{padding:var(--s5)}}
+.calc label{font-size:.9375rem;font-weight:500;display:flex;flex-direction:column;gap:var(--s1)}
+.result{background:var(--surface);border-radius:var(--r);padding:var(--s5);box-shadow:var(--shadow);border-left:4px solid var(--pos)}
+.result .big{font-size:2rem;font-weight:700;color:var(--pos);font-variant-numeric:tabular-nums;line-height:1.3}
+.result .neg{color:var(--neg)}
+.result p{margin:var(--s3) 0 0;color:var(--muted);font-size:.9375rem}
+
+/* game iframe: mobile fills viewport below header, desktop capped */
+.game-wrap{width:100%;height:calc(100vh - var(--head-h) - 8rem);height:calc(100dvh - var(--head-h) - 8rem);min-height:420px}
+@media(min-width:1024px){.game-wrap{height:min(78vh,860px);min-height:600px}}
+.game-wrap iframe{display:block;width:100%;height:100%;border:0;border-radius:var(--r);background:#000}
+@media(max-width:599px){.game-wrap{margin-inline:calc(var(--gutter) * -1);width:auto}.game-wrap iframe{border-radius:0}}
+
+/* misc */
+.ad-slot{min-height:0;margin:var(--s4) 0}
+footer{border-top:1px solid var(--line);padding-block:var(--s5) var(--s6);font-size:var(--fs-sm);color:var(--muted)}
+footer p{margin:0 0 var(--s2);max-width:72ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.report textarea{padding:.55rem;font-size:1rem;border:1px solid #d1d5db;border-radius:8px;margin-top:.2rem;font-family:inherit}
+.report button{min-height:48px;font-size:1rem;font-weight:700;border:0;border-radius:10px;background:#f59e0b;color:#111;cursor:pointer;align-self:end}
+.report [hidden]{display:none}
+
+tr.master td{background:#fef3c7}
+.report input[type=file]{margin-top:.3rem;font-size:1rem;max-width:100%}
+.thumbs{display:flex;flex-wrap:wrap;gap:.5rem;margin:.3rem 0}.thumbs .th{position:relative;width:96px;height:96px}
+.thumbs img{width:100%;height:100%;object-fit:cover;border-radius:8px;border:1px solid #d1d5db}
+.thumbs .th button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;min-height:0;padding:0;border-radius:50%;background:#111;color:#fff;font-size:1rem;line-height:1}
+.tag{display:inline-block;padding:.05rem .4rem;border-radius:6px;background:#fef3c7;color:#92400e;font-size:.8rem;white-space:nowrap}
+#cash-ch tr.grp th{background:var(--line);text-align:left}#cash-ch th[scope=row],#cash-sum th[scope=row]{text-align:left;white-space:nowrap}
+
+/* 현금시세 표: 숫자열 헤더 우측정렬, 행 머리칸 배경 통일, 행 높이 통일, 배지 줄바꿈 금지 */
+#cash-sum th.n,#cash-ch th.n{text-align:right;font-variant-numeric:tabular-nums}
+#cash-sum tbody th[scope=row],#cash-ch tbody th[scope=row]{background:transparent;position:static;font-weight:600;cursor:default}
+#cash-sum tbody th[scope=row]:hover,#cash-ch tbody th[scope=row]:hover{background:transparent}
+#cash-sum tbody tr:not(.grp)>*,#cash-ch tbody tr:not(.grp):not(:has(svg))>*{height:3.5rem;box-sizing:border-box;vertical-align:middle;white-space:nowrap}
+#cash-sum .badge,#cash-ch .badge{display:inline-block;white-space:nowrap;vertical-align:middle;line-height:1.25}
+/* mobile: nav gets its own full-width row, safe-area insets; game iframe fills the screen */
+header .wrap{padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right))}
+@media(max-width:599px){header{position:static}header .wrap{flex-wrap:wrap;row-gap:0}header nav{order:3;flex:1 0 100%;flex-wrap:wrap;white-space:normal;overflow:visible;-webkit-mask-image:none;mask-image:none;gap:2px;padding-bottom:4px}header nav a{padding:0 10px}.acct{margin-left:auto}.game-wrap{height:calc(100vh - 7.5rem);height:calc(100dvh - 7.5rem);min-height:480px}}
+
+/* 홈 스탯 효율 계산기 */
+.formula{display:inline-block;margin:0 0 var(--s3);padding:var(--s2) var(--s4);background:var(--warn-bg);color:var(--warn-ink);border-radius:var(--r-sm);font-size:1.125rem}
+.calc button{min-height:var(--tap);font:inherit;font-weight:700;border:0;border-radius:var(--r-sm);background:var(--brand);color:var(--brand-ink);cursor:pointer}
+.calc .src{margin:0}
+.calc [hidden]{display:none}
+#s_rank th{cursor:default}
+#s_rank th:hover{background:var(--surface-2)}
+.s-pr{width:7.5rem;min-height:36px;padding:.25rem .5rem;border:1px solid var(--line-strong);border-radius:6px;font:inherit;text-align:right;background:var(--surface)}
+.s-pr:focus{outline:none;border-color:var(--brand);box-shadow:var(--focus)}
+.s-del,.linkish{min-height:32px;padding:0 .5rem;font:inherit;font-size:var(--fs-sm);border:1px solid var(--line-strong);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer}
+.ph-grid{display:grid;gap:var(--s3);grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.ph-card{border:1px dashed var(--line-strong);border-radius:var(--r-sm);padding:var(--s3) var(--s4)}
+.ph-card h3{margin:0 0 var(--s2);font-size:1rem}
+.ph-card p{margin:0 0 var(--s1)}
+.cp-list{margin:var(--s2) 0;padding-left:1.25rem}
+.cp-list li{margin:var(--s1) 0}
+.cp-list a[data-placeholder]{color:var(--muted)}
+.cp-disc{font-size:var(--fs-sm);color:var(--muted);margin:var(--s3) 0 0}
+
+/* ===== 쌀먹지수 시안 전용 ===== */
+.demo-banner{background:var(--warn-bg);color:var(--warn-ink);border-bottom:2px solid var(--brand);font-weight:700;text-align:center;padding:var(--s2) var(--gutter);font-size:.9375rem}
+.demo-banner span{font-weight:500}
+.ex{display:inline-block;background:#111827;color:#fff;font-size:.75rem;font-weight:700;padding:.1rem .5rem;border-radius:6px;white-space:nowrap;letter-spacing:.02em}
+.ex::before{content:"◆ "}
+.real{display:inline-block;background:#047857;color:#fff;font-size:.75rem;font-weight:700;padding:.1rem .5rem;border-radius:6px;white-space:nowrap}
+.real::before{content:"● "}
+.lack{color:var(--muted);font-size:var(--fs-sm)}
+h3{font-size:1rem;margin:0 0 var(--s2);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+.up{color:var(--pos);font-weight:600}.down{color:var(--neg);font-weight:600}.flat{color:var(--muted)}
+.gcard{background:var(--surface);border-radius:var(--r);padding:var(--s4);box-shadow:var(--shadow);border:1px solid transparent;border-top:4px solid var(--brand);min-width:0}
+.gcard .val{font-size:1.75rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.3}
+.gcard p{margin:var(--s1) 0 0;font-size:.9375rem;color:var(--muted)}
+.chip{display:inline-block;font-size:.75rem;padding:.1rem .5rem;border-radius:6px;background:var(--surface-2);color:#374151;border:1px solid var(--line-strong)}
+.chip.stop{background:#fee2e2;color:#991b1b;border-color:#fca5a5}
+.chart{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm)}
+.chart text{font-family:inherit;fill:#4b5563;font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);list-style:none;margin:var(--s3) 0 0;padding:0;font-size:var(--fs-sm)}
+.legend li{display:inline-flex;align-items:center;gap:6px}
+.legend svg{width:28px;height:10px}
+.gauge-wrap{display:grid;gap:var(--s5);grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:800px){.gauge-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.gauge{width:100%;max-width:420px;height:auto;margin:0 auto;display:block}
+.gauge text{font-family:inherit}
+.bars{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
+.bars li{display:grid;gap:4px}
+.bars .row{display:flex;justify-content:space-between;gap:var(--s2);font-size:.9375rem}
+.bar{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:#4b5563}
+.vs{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){.vs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vs .side{border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:var(--s4);min-width:0}
+.vs .side.lo{border-left:4px solid var(--neg)}.vs .side.hi{border-left:4px solid var(--pos)}
+.vs dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:var(--s1) var(--s4)}
+.vs dt{color:var(--muted)}.vs dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.verdict{margin-top:var(--s4);padding:var(--s3) var(--s4);background:var(--surface-2);border-radius:var(--r-sm)}
+.verdict b{font-size:1.125rem}
+.spark{width:96px;height:28px;display:block}
+.tw table.t-fixed th{cursor:default}
+td.item{white-space:normal;min-width:9rem}
+.warnbox{background:var(--warn-bg);color:var(--warn-ink);border-radius:var(--r-sm);padding:var(--s3) var(--s4);font-size:var(--fs-sm);margin-top:var(--s3)}
+
+.empty{border:1px dashed var(--line-strong);border-radius:var(--r-sm);padding:var(--s4);background:var(--surface-2);color:var(--muted)}
+.empty b{color:var(--text)}
+.na{display:inline-block;background:var(--surface-2);color:#374151;border:1px solid var(--line-strong);font-size:.75rem;font-weight:700;padding:.1rem .5rem;border-radius:6px;white-space:nowrap}
+.zone-leg{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2) var(--s3);list-style:none;margin:0 0 var(--s2);padding:0}
+.zone-leg li{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.zone-leg i{display:inline-block;width:14px;height:14px;border-radius:3px}
+
+
+/* ===== 게임별 업데이트 게시판 ===== */
+.u-cards{display:grid;gap:var(--s3);grid-template-columns:minmax(0,1fr)}
+@media(min-width:600px){.u-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.u-cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}}
+.ucard{display:flex;flex-direction:column;gap:var(--s2);background:var(--surface);border-radius:var(--r);padding:var(--s4);box-shadow:var(--shadow);border:1px solid var(--line);border-top:4px solid var(--brand);min-width:0}
+.ucard .u-meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+.ucard .u-game{font-size:var(--fs-sm);color:var(--muted);font-weight:600}
+.ucard h3{margin:0;font-size:1rem;line-height:1.45}
+.ucard p{margin:0;color:var(--muted);font-size:.9375rem;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.u-src{display:inline-flex;align-items:center;min-height:var(--tap);font-size:.9375rem;font-weight:600;align-self:flex-start}
+.ucard .u-src{margin-top:auto}
+.u-filter{display:flex;flex-wrap:wrap;gap:var(--s2);margin:0 0 var(--s3)}
+.u-filter button{font:inherit;font-size:.9375rem;min-height:var(--tap);padding:0 var(--s4);border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--text);cursor:pointer}
+.u-filter button:hover{background:var(--surface-2)}
+.u-filter button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);font-weight:600}
+.u-count{font-weight:400;font-size:var(--fs-sm);color:var(--muted)}
+.board{list-style:none;margin:0;padding:0;border-top:2px solid var(--head)}
+.board li{display:grid;gap:var(--s1) var(--s4);grid-template-columns:minmax(0,1fr);padding:var(--s3) var(--s2);border-bottom:1px solid var(--line)}
+.board li[hidden]{display:none}
+.board .b-date{font-variant-numeric:tabular-nums;color:var(--muted);font-size:var(--fs-sm)}
+.board .b-game{font-size:var(--fs-sm);font-weight:600;color:#374151}
+.board .b-head{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2)}
+.board h3{margin:0;font-size:1rem;line-height:1.45}
+.board p{margin:var(--s1) 0 0;color:var(--muted);font-size:.9375rem}
+@media(min-width:800px){.board li{grid-template-columns:7rem 11rem minmax(0,1fr) auto;align-items:start;padding:var(--s3) var(--s3)}.board .b-src{align-self:center}}
+</style></head><body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header><div class="wrap"><a class="logo" href="/">🍚 쌀먹 툴</a><nav aria-label="주 메뉴"><a href="/">홈</a><a href="/tools/">효율 툴</a><a href="/calc/">다이아 계산기</a><a href="/updates/" aria-current=page>업데이트</a><a href="/game/">미니게임</a><a href="/report/">제보·요청</a></nav></div></header>
+<main id="main" class="wrap"><span id="top"></span>
+
+<h1>게임별 업데이트 <span class="badge">검수 중</span></h1>
+<p class="lead">각 게임 공식 공지에서 가져온 업데이트 요약이야. 최신순 게시판으로 보여주고, 항목마다 원문 링크를 붙였어.</p>
+<div class="warnbox" style="margin:0 0 var(--s3)"><b>검수 중</b> — 지금 모은 항목은 전부 검수 전이야. 아직 확정된 내용이 아니니까 원문 링크로 날짜와 내용을 꼭 확인해.</div>
+
+<section aria-labelledby="h-latest">
+<h2 id="h-latest">게임별 최신 소식</h2>
+<p class="src">게임마다 가장 최근 1건만 카드로 보여줘. 지난 항목은 아래 게시판에서 볼 수 있어.</p>
+<div id="u-cards" class="u-cards"></div>
+</section>
+
+<section aria-labelledby="h-board">
+<h2 id="h-board">업데이트 게시판 <span id="u-count" class="u-count" aria-live="polite"></span></h2>
+<p class="src">날짜 최신순이야. 제목·날짜·요약은 <b>data/updates.json</b> 그대로 보여줘.</p>
+<div id="u-filter" class="u-filter" role="group" aria-label="게임별 보기"></div>
+<ul id="board" class="board"></ul>
+</section>
+
+</main>
+<footer class="wrap"><p>본 사이트는 <b>비공식 팬 사이트</b>이며 각 게임사와 무관합니다. 게임명·아이템명의 권리는 각 저작권자에게 있습니다.</p>
+<p>게임별 업데이트 문구는 공식 공지에서 가져와 data/updates.json에 담았고, 검수 중 표시가 붙은 항목은 아직 승인되지 않았습니다.</p>
+<!--flinks--><p><a href="/privacy/">개인정보 처리방침</a> · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · 쿠키 없는 방문 통계(Cloudflare Web Analytics)</p><!--/flinks--></footer>
+<script type="application/json" id="updates-data">[
+  {
+    "game": "제우스: 오만의 신",
+    "date": "2026-11-09",
+    "title": "11월 11일(수) 업데이트 점검 안내",
+    "summary": "11월 11일(수) 05:00~07:30(2시간 30분) 업데이트 점검이 예정되어 있다. 이번 점검에서 신규 콘텐츠 ‘요새전’이 추가되고, 길드 레이드 난이도·보상 조정, 아티산 전문 제작 품목 추가, 확인된 오류 수정이 진행된다.",
+    "source_url": "https://zeus.com2us.com/p/8e39c23f-f47d-4221-9ae8-f9e83a7c62d5",
+    "status": "review",
+    "collected_at": "2026-11-11T02:44:15+09:00"
+  },
+  {
+    "game": "제우스: 오만의 신",
+    "date": "2026-11-04",
+    "title": "11월 4일(수) 업데이트 상세 안내",
+    "summary": "길드 레이드 시즌 3이 시작되어 신규 보스 ‘메데이아’가 등장하고, 보상 수령 시점을 선택할 수 있게 개선된다. 신석의 서 4장과 신석·에테리온 프리셋이 추가되고, 시간에 따른 캐릭터 성장도 변화와 길드원·친구 성장 추이 비교 기능이 추가된다.",
+    "source_url": "https://zeus.com2us.com/p/a320305f-fd10-45f1-afea-5a50ed54f44a",
+    "status": "review",
+    "collected_at": "2026-11-11T02:44:15+09:00"
+  },
+  {
+    "game": "제우스: 오만의 신",
+    "date": "2026-11-04",
+    "title": "거래소 안전 거래 검증 시스템 도입 안내",
+    "summary": "11월 4일(수) 정기 점검 이후 거래소에 ‘안전 거래 검증 시스템’이 적용되어, 검증이 필요한 거래는 ‘정산 대기 중’으로 정산이 일시 보류될 수 있다. 비인가 프로그램 사용, 시스템 취약점 악용, 불법 재화 유통 등 비정상 거래가 확인되면 정산금·관련 재화 회수와 운영 정책에 따른 이용 제한이 이뤄진다.",
+    "source_url": "https://zeus.com2us.com/p/1dc7a160-a50a-4ebc-be0d-d5507a22842d",
+    "status": "review",
+    "collected_at": "2026-11-11T02:44:15+09:00"
+  },
+  {
+    "game": "이클립스: 더 어웨이크닝",
+    "date": "2026-11-10",
+    "title": "11/11 정기 점검 안내",
+    "summary": "11/11 05:00~08:00 정기 점검이 예정되어 있으며, 캐릭터 서버 이전 기능과 (초월/무기 외형) 외형 변경 기능이 추가되고 개선·수정 및 신규 상품·이벤트가 적용된다. 점검 보상은 골드 3,000,000 등과 함께 11/11 점검 종료 이후부터 11/12 23:59까지 계정당 1회 수령할 수 있고, 점검 중에는 AI 모드를 포함해 게임을 플레이할 수 없다.",
+    "source_url": "https://page.onstove.com/eclipse/kr/view/14625929",
+    "status": "review",
+    "collected_at": "2026-11-11T02:44:15+09:00"
+  },
+  {
+    "game": "이클립스: 더 어웨이크닝",
+    "date": "2026-11-03",
+    "title": "11/4 정기 점검 안내",
+    "summary": "11/4 04:30~09:30 정기 점검에서 밸런스 조정, 개선·수정, 신규 상품 및 이벤트가 적용되며, 주요 개선 방향은 [11월 2일 개발자 노트 #8]에서 확인할 수 있다고 안내했다. 점검 보상은 골드 4,000,000 등이며 11/4 점검 종료 이후부터 11/5 23:59까지 계정당 1회 수령할 수 있다.",
+    "source_url": "https://page.onstove.com/eclipse/kr/view/14615533",
+    "status": "review",
+    "collected_at": "2026-11-11T02:44:15+09:00"
+  },
+  {
+    "game": "이클립스: 더 어웨이크닝",
+    "date": "2026-11-02",
+    "title": "[11월 2일 개발자 노트 #8]",
+    "summary": "11월 4일 업데이트에서 필드·던전의 희귀·영웅 장비 드롭 확률과 구성을 조정하고, 인터 던전 보상을 확대하며 핫스팟 전용 전리품 4종을 추가한다고 밝혔다. 마을 회복 NPC ‘마리엘’이 추가되어 1만 골드로 체력을 최대치까지 회복할 수 있고(재사용 대기시간 적용), 도발 스킬 피격 시 AI 모드가 중단되는 현상을 수정한다고 안내했다.",
+    "source_url": "https://page.onstove.com/eclipse/kr/view/14614029",
+    "status": "review",
+    "collected_at": "2026-11-11T02:44:15+09:00"
+  },
+  {
+    "game": "솔: 인챈트",
+    "date": "2026-11-04",
+    "title": "[공지] <솔: 인챈트> 에피소드2 ‘INFINITY: 인피니티’ 사전등록 안내",
+    "summary": "11월 4일(수) 12:00부터 12월 2일(수) 20:00까지 두 번째 에피소드 ‘INFINITY’ 사전등록이 진행되며, 만 19세 이상만 참여할 수 있다. 보상(영웅 영체 확정권(샌디) 등)은 기존 서버는 11월 25일(수)부터, 신규 서버는 12월 2일(수)부터 우편으로 지급되고, 계정당 기존 서버 1회·신규 서버 1회씩 지급된다.",
+    "source_url": "https://forum.netmarble.com/sol/view/2/11887",
+    "status": "review",
+    "collected_at": "2026-11-11T02:44:15+09:00"
+  },
+  {
+    "game": "솔: 인챈트",
+    "date": "2026-11-04",
+    "title": "[공지] 12월 2일(수) 신규 월드 '인피니티' 오픈 및 혜택 사전 안내",
+    "summary": "신규 월드 ‘인피니티’는 12월 2일(수) 20:00에 오픈하며, 일반 서버는 인피니티1~5로 구성된다. 오픈 후부터 12월 30일(수) 정기점검 전까지 캐릭터를 생성한 이용자에게 무한의 스펙업 비약, 초보자 장비 지원 세트 등 한정 보상이 우편으로 지급되고, 클래스별 선착순 레벨 달성 이벤트로 총 300만 다이아 규모 보상이 안내되었다.",
+    "source_url": "https://forum.netmarble.com/sol/view/2/11858",
+    "status": "review",
+    "collected_at": "2026-11-11T02:44:15+09:00"
+  },
+  {
+    "game": "솔: 인챈트",
+    "date": "2026-11-04",
+    "title": "[업데이트] 11월 4일(수) 업데이트 상세 안내",
+    "summary": "신의 탑 1층이 월드 던전으로, 2·3층이 인터 월드로 변경되고 모든 층에 신규 구역이 추가되며, 정규 시즌1 매칭(11월 4일 정기점검 후~11월 11일 정기점검 전)이 적용된다. 신의 탑 보스 난이도·드롭·등장 일정이 조정되고, 스탯 최댓값·인벤토리 확장 슬롯 상향, 인터 채팅 이용 가능 레벨 하향(50→45) 등 편의 개선이 포함된다.",
+    "source_url": "https://forum.netmarble.com/sol/view/3/11875",
+    "status": "review",
+    "collected_at": "2026-11-11T02:44:15+09:00"
+  },
+  {
+    "game": "아이온2",
+    "date": "2026-11-10",
+    "title": "[안내] 11/11(수) AION2 정기점검 안내",
+    "summary": "11/11 04:30~11:00(6시간 30분) 게임 업데이트를 위한 정기점검이 진행되어 그동안 AION2 이용이 제한된다. 같은 날 05:00~08:40(3시간 40분)에는 플랫폼 서비스 안정화 점검이 있어 신규 회원 가입 및 마이페이지를 포함한 일부 웹서비스 이용이 불가하다.",
+    "source_url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6af2f930577e8c01355e043c",
+    "status": "review",
+    "collected_at": "2026-11-11T02:44:15+09:00"
+  },
+  {
+    "game": "아이온2",
+    "date": "2026-11-04",
+    "title": "[안내] 11/4(수) 업데이트 노트",
+    "summary": "어비스 아웃랜드 입장 시간이 기존보다 10분씩 미뤄지고, 컬러 팔레트 UI에 [표준 색상 코드] 입력란이 추가된다. 출석부 이벤트 ‘가을 끝자락의 선물’은 11월 4일 정기점검 후부터 11월 11일 정기점검 전까지이며, 이벤트 패스 ‘붉게 물든 가을 단풍’은 같은 점검 이후 오픈되고 구독은 11월 10일 05:00까지 가능하다.",
+    "source_url": "https://aion2.plaync.com/ko-kr/board/update/view?articleId=6aea36386cfe4756db5b9115",
+    "status": "review",
+    "collected_at": "2026-11-11T02:44:15+09:00"
+  },
+  {
+    "game": "아이온2",
+    "date": "2026-11-08",
+    "title": "[안내] AION2 1주년 기념 축제 쿠폰 안내",
+    "summary": "AION2 1주년 기념 축제 서프라이즈 라이브 쿠폰 코드 THANKYOUDAEVA가 안내되었다. 사용 기간은 2026.11.08 20:00부터 2027.03.03 정기점검 전까지이며, 전체 서버에서 계정당 1회 칠흑의 홍옥 날개 외형 상자 등을 받을 수 있다.",
+    "source_url": "https://aion2.plaync.com/ko-kr/board/notice/view?articleId=6af370b8066b033317c02adf",
+    "status": "review",
+    "collected_at": "2026-11-11T02:44:15+09:00"
+  },
+  {
+    "game": "판타지포유",
+    "date": "2026-11-02",
+    "title": "[공지사항] 닉네임 선점 및 사전 길드 생성&가입 방법 안내",
+    "summary": "닉네임 선점 및 사전 길드 생성·가입 기간은 2026년 11월 09일(월) 00:00부터 11월 10일(화) 11:00까지이며, 11월 09일(월) 자정부터 사전 생성이 가능하다. 닉네임 선점 후에 사전 길드 생성 및 가입이 가능하고, 단계별 보상이 지급된다고 안내했다.",
+    "source_url": "https://store.steampowered.com/news/app/4859080/view/702157662356244897?l=koreana",
+    "status": "review",
+    "collected_at": "2026-11-11T02:44:15+09:00"
+  },
+  {
+    "game": "판타지포유",
+    "date": "2026-10-26",
+    "title": "[공지사항] 판타지포유 정식 서비스 런칭일 공개",
+    "summary": "판타지포유 정식 서비스 런칭일은 2026년 11월 10일(화) 12:00이다. 사전 다운로드는 2026년 11월 09일(월) 00:00부터 11월 10일(화) 11:00까지 진행되며, 같은 기간에 닉네임 선점과 길드 사전 생성이 진행될 예정이라고 안내했다.",
+    "source_url": "https://store.steampowered.com/news/app/4859080/view/702157028173289469?l=koreana",
+    "status": "review",
+    "collected_at": "2026-11-11T02:44:15+09:00"
+  }
+]
+</script>
+<script>
+(function(){
+var UPDATES=JSON.parse(document.getElementById("updates-data").textContent);
+var GAMES=["제우스: 오만의 신","이클립스: 더 어웨이크닝","솔: 인챈트","아이온2","판타지포유"];
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+/* 날짜 내림차순, 같은 날짜는 json 원래 순서 유지(인덱스로 명시) */
+var all=UPDATES.map(function(u,i){return{u:u,i:i}}).sort(function(a,b){return a.u.date<b.u.date?1:a.u.date>b.u.date?-1:a.i-b.i}).map(function(x){return x.u});
+function link(u,cls){var a=el("a",cls,"원문 보기 →");a.href=u.source_url;a.target="_blank";a.rel="noopener";a.setAttribute("aria-label","원문 보기: "+u.title);return a}
+function badge(u,p){if(u.status==="review")p.appendChild(el("span","badge","검수 중"))}
+/* 카드: 게임별 최신 1건만 */
+var cards=document.getElementById("u-cards");
+GAMES.forEach(function(g){var u=all.filter(function(x){return x.game===g})[0];if(!u)return;
+var c=el("article","ucard"),m=el("div","u-meta");m.appendChild(el("span","chip",u.date));badge(u,m);m.appendChild(el("span","u-game",u.game));
+c.appendChild(m);c.appendChild(el("h3",null,u.title));c.appendChild(el("p",null,u.summary));c.appendChild(link(u,"u-src"));cards.appendChild(c)});
+/* 게시판: 전체 */
+var board=document.getElementById("board"),rows=[];
+all.forEach(function(u){var li=el("li");li.setAttribute("data-game",u.game);
+li.appendChild(el("span","b-date",u.date));li.appendChild(el("span","b-game",u.game));
+var body=el("div","b-body"),hd=el("div","b-head");hd.appendChild(el("h3",null,u.title));badge(u,hd);
+body.appendChild(hd);body.appendChild(el("p",null,u.summary));li.appendChild(body);
+var sw=el("div","b-src");sw.appendChild(link(u,"u-src"));li.appendChild(sw);board.appendChild(li);rows.push(li)});
+/* 게임별 필터(클라이언트만) */
+var fb=document.getElementById("u-filter"),cnt=document.getElementById("u-count"),btns=[];
+function apply(g){var n=0;rows.forEach(function(li){var show=!g||li.getAttribute("data-game")===g;li.hidden=!show;if(show)n++});
+btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-g")===g))});cnt.textContent=n+"건"}
+[""].concat(GAMES).forEach(function(g){var b=el("button",null,g||"전체");b.type="button";b.setAttribute("data-g",g);b.addEventListener("click",function(){apply(g)});fb.appendChild(b);btns.push(b)});
+apply("");
+})();
+</script>
+<!--cf-beacon--><!--/cf-beacon--></body></html>

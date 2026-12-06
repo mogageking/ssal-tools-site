@@ -1,0 +1,33 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>강화 효율 계산기 (이클립스) | 쌀먹 툴</title><meta name="description" content="이클립스 장비 강화에 드는 강화석 수와 다이아 비용, 거래소 수수료 반영 다이아 손익, 강화석 1개당 효율 계산.">
+<link rel="canonical" href="https://ssal-tools.pages.dev/calc/enhance/"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="강화 효율 계산기 (이클립스)"><meta property="og:description" content="이클립스 장비 강화에 드는 강화석 수와 다이아 비용, 거래소 수수료 반영 다이아 손익, 강화석 1개당 효율 계산."><meta property="og:url" content="https://ssal-tools.pages.dev/calc/enhance/">
+<meta property="og:site_name" content="쌀 툴즈"><meta property="og:image" content="https://ssal-tools.pages.dev/og/home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="쌀 툴즈 - 강화 효율 계산기 (이클립스)">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="강화 효율 계산기 (이클립스)"><meta name="twitter:description" content="이클립스 장비 강화에 드는 강화석 수와 다이아 비용, 거래소 수수료 반영 다이아 손익, 강화석 1개당 효율 계산."><meta name="twitter:image" content="https://ssal-tools.pages.dev/og/home.png">
+<meta name="theme-color" content="#111827"><link rel="stylesheet" href="/assets/style.css?v=f76915243b"></head><body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header><div class="wrap"><a class="logo" href="/">🍚 쌀먹 툴</a><nav aria-label="주 메뉴"><a href="/">홈</a><a href="/tools/">효율 툴</a><a href="/calc/">다이아 계산기</a><a href="/updates/">업데이트</a><a href="/game/">미니게임</a><a href="/report/">제보·요청</a></nav></div></header><main id="main" class="wrap">
+
+<h1>강화 효율 계산기</h1><p class="lead">템 강화에 드는 다이아 비용과 거래소 기준 다이아 손익. <a href="/calc/">다이아 계산기</a></p>
+<p class="note"><b>입력한 시세는 서버별 시세 통계에 익명으로 활용돼요</b></p>
+<div class="calc-layout"><form id="ef" class="calc" onsubmit="return false">
+<label>서버<select id="e_srv"></select></label>
+<label>강화석 종류<select id="e_part"><option>무기</option><option selected>방어구</option><option>장신구</option></select></label>
+<label>강화석 1개 가격 (다이아)<input type="number" id="e_stone" min="0" step="0.01" inputmode="decimal"><small id="e_stone_src"></small></label>
+<label class="a-chk"><input type="checkbox" id="e_bound"> <span>교환불가 강화석 사용 (강화석 비용 0)</span></label>
+<label>대상 템 이름 (선택)<input id="e_item" maxlength="60" placeholder="예: 잊혀진 문장 철판 흉갑"></label>
+<label>기본 템 구매 가격 (다이아)<input type="number" id="e_base" min="0" inputmode="decimal" placeholder="예: 20"></label>
+<label>시작 강화<input type="number" id="e_from" value="6" min="0" max="14"></label>
+<label>목표 강화<input type="number" id="e_to" value="7" min="1" max="15"></label>
+<label>목표 강화 템 판매가 (내 서버, 다이아)<input type="number" id="e_sale" min="0" inputmode="decimal" placeholder="예: 60"></label>
+<label>거래소 판매 수수료 (%)<input type="number" id="e_fee" value="7" min="0" step="0.1"></label>
+<fieldset style="grid-column:1/-1;min-width:0"><legend>단계별 값 (확인된 값은 미리 채움, 빈칸 = 미확인 → 직접 입력)</legend><div class="tw"><table id="e_lv"><thead><tr><th>단계</th><th>강화석 개수</th><th>성공 확률 %</th><th>근거</th></tr></thead><tbody></tbody></table></div></fieldset>
+<button type="button" id="e_go" style="grid-column:1/-1">계산하기</button></form>
+<div class="result" id="e_out" aria-live="polite"><p>값을 넣고 계산하기를 눌러줘.</p></div></div>
+<p class="note" id="e_stat"></p>
+<p class="note">순익 = 판매가×(1−수수료) − 템 가격 − 강화석 수×강화석 가격. 교환불가 강화석을 쓰면 강화석 비용만 0으로 계산하고 템 가격과 수수료는 그대로 반영해. 실패하면 장비가 파괴될 수 있어(+6 이후). 골드 비용(단계당 1,000골드)은 다이아 계산에서 빠져 있어.</p>
+<div class="ad-slot" aria-hidden="true"></div></main><footer class="wrap"><p>본 사이트는 <b>비공식 팬 사이트</b>이며 각 게임사와 무관합니다. 게임명·아이템명의 권리는 각 저작권자에게 있습니다.
+거래소 시세는 특정 시점의 인게임 참고용 기록이며 정확성을 보장하지 않습니다.</p>
+<p><a href="/privacy/">개인정보 처리방침</a> · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · 쿠키 없는 방문 통계(Cloudflare Web Analytics) · <span id="built"></span></p></footer>
+<script src="/assets/common.js?v=f2e2df776b"></script><script src="/assets/enhance.js?v=f3847dbf19"></script><!--cf-beacon--><!--/cf-beacon--></body></html>

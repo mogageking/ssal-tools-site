@@ -1,0 +1,7 @@
+const fmt=v=>v==null||v===''?'':typeof v==='number'?v.toLocaleString('ko-KR'):v;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+async function J(n){const r=await fetch('/data/'+n,{cache:'no-cache'});if(!r.ok)throw Error(n);return r.json()}
+function fill(tb,rows,cols){tb.innerHTML=rows.map(r=>'<tr>'+cols.map(c=>{const v=typeof c==='function'?c(r):r[c];return typeof v==='number'?`<td class="n">${fmt(v)}</td>`:`<td>${typeof c==='function'?v:esc(v)}</td>`}).join('')+'</tr>').join('')}
+function sortable(t){t.querySelectorAll('th').forEach((th,i)=>{th.tabIndex=0;th.title='눌러서 정렬';th.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();th.click()}};th.onclick=()=>{t.querySelectorAll('th').forEach(o=>{if(o!==th)delete o.dataset.d});const tb=t.tBodies[0],a=th.dataset.d=th.dataset.d==='1'?'-1':'1';[...tb.rows].sort((x,y)=>{const p=x.cells[i].textContent.replace(/,/g,''),q=y.cells[i].textContent.replace(/,/g,'');const m=parseFloat(p),n=parseFloat(q);return(isNaN(m)||isNaN(n)?p.localeCompare(q,'ko'):m-n)*a}).forEach(r=>tb.appendChild(r))}})}
+function search(inp,t){inp.oninput=()=>{const q=inp.value.trim().toLowerCase().split(/\s+/);[...t.tBodies[0].rows].forEach(r=>{const s=r.textContent.toLowerCase();r.hidden=!q.every(w=>s.includes(w))})}}
+J('meta.json').then(m=>{const e=document.getElementById('built');if(e)e.textContent='데이터 빌드 '+m.built}).catch(()=>{});

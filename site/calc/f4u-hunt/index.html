@@ -1,0 +1,25 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>판타지포유 사냥터 효율 계산기 | 쌀먹 툴</title><meta name="description" content="판타지포유 필드별 순골드/h(수통 비용 제외), 경험치 %/h, 몹 레벨 차, 레벨업 예상 시간. 실측 평균만, 측정 횟수·일자 표기.">
+<link rel="canonical" href="https://ssal-tools.pages.dev/calc/f4u-hunt/"><meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="판타지포유 사냥터 효율 계산기"><meta property="og:description" content="판타지포유 필드별 순골드/h(수통 비용 제외), 경험치 %/h, 몹 레벨 차, 레벨업 예상 시간. 실측 평균만, 측정 횟수·일자 표기."><meta property="og:url" content="https://ssal-tools.pages.dev/calc/f4u-hunt/">
+<meta property="og:site_name" content="쌀 툴즈"><meta property="og:image" content="https://ssal-tools.pages.dev/og/home.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="쌀 툴즈 - 판타지포유 사냥터 효율 계산기">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="판타지포유 사냥터 효율 계산기"><meta name="twitter:description" content="판타지포유 필드별 순골드/h(수통 비용 제외), 경험치 %/h, 몹 레벨 차, 레벨업 예상 시간. 실측 평균만, 측정 횟수·일자 표기."><meta name="twitter:image" content="https://ssal-tools.pages.dev/og/home.png">
+<meta name="theme-color" content="#111827"><link rel="stylesheet" href="/assets/style.css?v=f76915243b"><link rel="stylesheet" href="/assets/games.css?v=ca88054446"><style>.ms{display:block;font-size:.6875rem;color:var(--muted);font-weight:400;white-space:nowrap}.ms0{color:var(--muted)}#h_tbl th[scope=row]{position:static;background:transparent;font-weight:600;cursor:default;white-space:normal;min-width:8.5rem}#h_tbl tr.grp th{background:var(--surface-2);font-size:var(--fs-sm);color:#374151;position:static}#h_wrap{max-height:none}#h_tbl td{vertical-align:top}@media(max-width:599px){#h_tbl thead{display:none}#h_tbl,#h_tbl tbody{display:block}#h_tbl tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px var(--s3);padding:var(--s2) var(--s3);border-bottom:1px solid var(--line)}#h_tbl th[scope=row],#h_tbl tr.grp th{grid-column:1/-1;border:0;padding:.25rem 0}#h_tbl tr.grp{padding:0;background:var(--surface-2)}#h_tbl tr.grp th{padding:.4rem var(--s3)}#h_tbl td{border:0;padding:.25rem 0;text-align:left;white-space:normal}#h_tbl tr.none{display:block}#h_tbl tr.none td{display:block}#h_tbl td::before{content:attr(data-l);display:block;font-size:.6875rem;color:var(--muted)}#h_tbl tbody tr:nth-child(even){background:transparent}}.ok{color:var(--pos)}.warn{color:var(--neg)}#h_tbl th{cursor:default}#h_tbl th.n{text-align:right}</style><meta name="robots" content="noindex"></head><body>
+<a class="skip" href="#main">본문 바로가기</a>
+<header><div class="wrap"><a class="logo" href="/">🍚 쌀먹 툴</a><nav aria-label="주 메뉴"><a href="/">홈</a><a href="/tools/">효율 툴</a><a href="/calc/">다이아 계산기</a><a href="/updates/">업데이트</a><a href="/game/">미니게임</a><a href="/report/">제보·요청</a></nav></div></header><main id="main" class="wrap">
+<h1>판타지포유 사냥터 효율 계산기</h1>
+<p class="lead">내 레벨을 넣으면 필드별 순골드·경험치·레벨업 예상 시간을 실측 평균으로 비교해. <a href="/game/fantasy4u/">판타지포유 시세</a></p>
+<div class="calc-layout"><form id="hf" class="calc" onsubmit="return false">
+<label>캐릭터 레벨<input type="number" id="h_lv" min="1" max="99" inputmode="numeric" placeholder="예: 22"></label>
+<p class="src" id="h_meta" style="grid-column:1/-1"></p></form>
+<div class="result" id="h_sum" aria-live="polite"><p>레벨을 넣으면 몹 레벨이 내 레벨보다 2 이상 낮은 필드를 위에 모아 줘.</p></div></div>
+<section aria-labelledby="h-list"><h2 id="h-list">필드별 효율</h2>
+<div class="tw" id="h_wrap"><table id="h_tbl" class="t-fixed"><thead><tr><th>필드</th><th class="n">몹 Lv</th><th class="n">레벨 차</th><th class="n">순골드/h</th><th class="n">경험치 %/h</th><th class="n">레벨업</th></tr></thead><tbody><tr><td colspan="6">불러오는 중…</td></tr></tbody></table></div>
+<p class="note">레벨 차 = 몹 레벨 − 내 레벨(몹 레벨이 범위면 높은 쪽). <b>−2 이하</b>를 위에 정렬. 순골드/h = 골드/h − 수통 비용/h(분당 수분 × 60 ÷ 수통 1개 수분 × 수통 값). 레벨업 = 100 ÷ 경험치 %/h (0%부터).
+경험치 %/h 는 측정한 캐릭터 레벨 기준이라 레벨이 다르면 달라질 수 있어. 값 옆 작은 글씨 = 실측 횟수·일자(<b>?회</b> = 원본에 횟수 미기재), <b>—</b> = 아직 실측이 없어 숫자를 만들지 않음(측정 중).</p></section>
+<p class="note">필드 평균만 공개해(30분 이상 사냥 실측). 개인 캐릭터·파티 정보는 싣지 않아. 판단 보조용이며 패치·장비·스킬에 따라 달라져.</p>
+<div class="ad-slot" aria-hidden="true"></div></main><footer class="wrap"><p>본 사이트는 <b>비공식 팬 사이트</b>이며 각 게임사와 무관합니다. 게임명·아이템명의 권리는 각 저작권자에게 있습니다.
+거래소 시세는 특정 시점의 인게임 참고용 기록이며 정확성을 보장하지 않습니다.</p>
+<p><a href="/privacy/">개인정보 처리방침</a> · <a href="/about/">소개</a> · <a href="/contact/">문의</a> · 쿠키 없는 방문 통계(Cloudflare Web Analytics) · <span id="built"></span></p></footer>
+<script src="/assets/common.js?v=f2e2df776b"></script><script src="/assets/f4uhunt.js?v=3e5e30cdba"></script><!--cf-beacon--><!--/cf-beacon--></body></html>

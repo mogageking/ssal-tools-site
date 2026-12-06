@@ -1,0 +1,5 @@
+{
+ "_doc": "사이트 설정(공개 파일). contact_email: /contact/ 에 보일 문의 이메일(비우면 이메일 줄을 숨기고 제보 폼만 안내). cf_beacon_token: Cloudflare Web Analytics 사이트 토큰(대시보드 → Analytics & Logs → Web Analytics → 사이트 추가 → JS Snippet 의 token 값). 비우면 비콘을 넣지 않고 푸터·개인정보처리방침도 '추적 없음'으로 둔다. 값을 바꾸면 python3 -c \"import pages;pages.build()\" 로 다시 생성.",
+ "contact_email": "contact@example.com",
+ "cf_beacon_token": ""
+}
